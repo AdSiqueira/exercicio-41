@@ -30,3 +30,24 @@ def criar(tarefa: TarefaIn):
     _proximo_id += 1
     return nova
 
+
+@app.get("/tarefas")
+def listar():
+    return list(_tarefas.values())
+
+
+@app.get("/tarefas/{id}")
+def obter(id: int):
+    if id not in _tarefas:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    return _tarefas[id]
+
+
+@app.put("/tarefas/{id}")
+def atualizar(id: int, dados: TarefaUpdate):
+    if id not in _tarefas:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    tarefa = _tarefas[id]
+    tarefa["titulo"] = dados.titulo
+    tarefa["concluida"] = dados.concluida
+    return tarefa
